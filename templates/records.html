@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Update Patient Records</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/records.css" />
+</head>
+<body>
+  <nav>
+    <img src="https://www.pngall.com/wp-content/uploads/10/Plus-Symbol-PNG-Cutout.png" alt="Logo" class="header-logo" />
+    <div class="nav-header">UPDATE PATIENT RECORDS</div>
+    <button class="back-button" onclick="history.back()">Back to home</button>
+  </nav>
+  <div class="container">
+    <h2>Search Patient</h2>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <input
+        type="text"
+        id="searchPatient"
+        placeholder="Enter patient name or email..."
+        autocomplete="off"
+        aria-label="Search patient by name or email"
+      />
+      <button id="searchBtn" type="button" style="padding: 8px 18px; font-size: 1rem; font-weight: 600; background: #3209a1; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Search</button>
+    </div>
+    <ul id="suggestionList"></ul>
+  </div>
+  <!-- patient record file -->
+  <div id="updateModal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <span class="close-btn" onclick="closeModal()" aria-label="Close update form">&times;</span>
+      <h3 id="modalTitle">Update Record for <span id="patientNameDisplay"></span></h3>
+      <form onsubmit="event.preventDefault(); submitUpdate();">
+        <label for="diagnosis">Diagnosis:</label>
+        <textarea id="diagnosis" required></textarea>
+        <label for="treatment">Treatment:</label>
+        <textarea id="treatment" required></textarea>
+        <label for="note">Note:</label>
+        <textarea id="note"></textarea>
+        <label for="dateField">Date:</label>
+        <input type="date" id="dateField" required />
+        <button type="submit" class="update-btn">Update Record</button>
+      </form>
+    </div>
+  </div>
+  <div id="message-box"></div>
+  <footer>
+    <div><i class="fas fa-map-marker-alt"></i> 1 Main Road Vulindlela, Kwadlangezwa, Empangeni, South Africa</div>
+    <div><i class="fas fa-phone-alt"></i> 035 902 6000</div>
+  </footer>
+  <script src="/static/records.js"></script>
+</body>
+</html>

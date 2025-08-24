@@ -1,0 +1,137 @@
+.back-button {
+  position: absolute;
+  right: 30px;
+  top: 30px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease;
+}
+.back-button:hover { background-color: #c0392b; }
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html {
+  font-family: 'Roboto', sans-serif;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: url('https://www.unizulu.ac.za/wp-content/uploads/2021/10/DSC_6316.jpg') no-repeat center center fixed;
+  background-size: cover;
+  filter: blur(4px);
+  z-index: -1;
+}
+nav {
+  background-color: rgba(13, 59, 102, 0.85);
+  height: 140px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: relative;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+.nav-header {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Poppins', sans-serif;
+  font-size: 3.6rem;
+  font-weight: 600;
+  color: #f0f5fa;
+  white-space: nowrap;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+  animation: slideFadeIn 1s ease-out;
+}
+.header-logo {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100px;
+  width: auto;
+  z-index: 10;
+}
+@keyframes slideFadeIn {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.container {
+  max-width: 1100px;
+  margin: 100px auto 120px;
+  padding: 20px;
+  background: rgba(13, 59, 102, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  color: white;
+}
+h2 {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+.search-box {
+  margin-bottom: 20px;
+  text-align: center;
+}
+.search-box input {
+  padding: 10px;
+  width: 300px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(255,255,255,0.05);
+}
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  text-align: left;
+}
+th {
+  background-color: rgba(255,255,255,0.1);
+  font-family: 'Poppins', sans-serif;
+}
+td button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 5px;
+}
+.approved { background-color: #2ecc71; }
+.declined { background-color: #e74c3c; }
+.status-pending { color: #f1c40f; font-weight: bold; }
+.status-approved { color: #2ecc71; font-weight: bold; }
+.status-declined { color: #e74c3c; font-weight: bold; }
+footer {
+  background-color: rgba(13, 59, 102, 0.85);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 1rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+}

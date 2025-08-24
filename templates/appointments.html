@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appointment Management</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/appointments.css" />
+</head>
+<body>
+
+  <nav>
+   <img src="https://www.pngall.com/wp-content/uploads/10/Plus-Symbol-PNG-Cutout.png" alt="UNIZULU Logo" class="header-logo">
+  <div class="nav-header">APPOINTMENTS</div>
+  </nav>
+
+  <div class="container">
+    <h2>Booked Appointments</h2>
+    <div id="no-bookings" class="no-bookings" style="display: none;">No bookings available. Waiting for app users to make bookings.</div>
+    <table id="appointmentsTable" style="display: none;">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Update</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Booking rows will be dynamically inserted here -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div><i class="fas fa-map-marker-alt"></i> 1 Main Road Vulindlela, Kwadlangezwa, Empangeni, South Africa</div>
+    <div><i class="fas fa-phone-alt"></i> 035 902 6000</div>
+  </footer>
+
+  <script>
+    async function fetchBookings() {
+      try {
+        const response = await fetch('/api/bookings');
+        const bookings = await response.json();
+
+        const noBookingsMessage = document.getElementById('no-bookings');
+        const appointmentsTable = document.getElementById('appointmentsTable');
+        const tableBody = appointmentsTable.querySelector('tbody');
+
+        if (bookings.length === 0) {
+          noBookingsMessage.style.display = 'block';
+          appointmentsTable.style.display = 'none';
+        } else {
+          noBookingsMessage.style.display = 'none';
+          appointmentsTable.style.display = 'table';
+
+          bookings.forEach(booking => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${booking.name}</td>
+              <td>${booking.type || 'N/A'}</td>
+              <td>${booking.date}</td>
+              <td>${booking.time}</td>
+              <td><span>${booking.status}</span></td>
+              <td>
+                <button class="approved" onclick="updateStatus(${booking.id}, 'Approved')">Approve</button>
+                <button class="declined" onclick="updateStatus(${booking.id}, 'Declined')">Decline</button>
+              </td>
+            `;
+            tableBody.appendChild(row);
+          });
+        }
+      } catch (error) {
+        console.error('Error fetching bookings:', error);
+      }
+    }
+
+    function updateStatus(bookingId, status) {
+      // Implement status update logic here
+      console.log(`Update booking ${bookingId} to ${status}`);
+    }
+
+    // Fetch bookings on page load
+    fetchBookings();
+  </script>
+
+</body>
+</html>
+  <button class="back-button" onclick="location.href='/nurse-home'">Back to home</button>

@@ -1,0 +1,8 @@
+flask
+supabase
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-WTF
+email-validator
+WTForms
