@@ -5,4 +5,5 @@ Flask-SQLAlchemy
 SQLAlchemy
 Flask-WTF
 email-validator
-WTForms
+gunicorn
+
